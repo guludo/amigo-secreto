@@ -1,5 +1,6 @@
 #!/bin/python
 
+import itertools
 import pathlib
 import random
 import shutil
@@ -32,41 +33,23 @@ body {{
 </html>
 """
 
-NAMES = [
-    "Jonas",
-    "Rafaela",
-    "Márcio",
-    "Lene",
-    "Camila",
-    "Mauro",
-    "Vera",
-    "Anna",
-    "João",
-    "Gustavo",
-    "Natália",
-    "Letícia",
-    "Rafael",
-    "Sofia",
-    "Mila",
-    "Julia",
+FAMILIES = [
+    ("Gustavo", "Natália", "Sofia", "Julia"),
+    ("João", "Vera", "Pietra"),
+    ("Jonas", "Rafaela"),
+    ("Márcio", "Lene"),
+    ("Mauro", "Camila"),
+    #("Rafael", "Letícia", "Mila"),
 ]
 
-FORBIDDEN_PAIRS = (
-    ("Natália", "Sofia"),
-    ("Gustavo", "Sofia"),
-    ("Natália", "Julia"),
-    ("Gustavo", "Julia"),
-    ("Letícia", "Mila"),
-    ("Rafael", "Mila"),
-)
-
-FORBIDDEN_PAIRS = set(tuple(sorted(p)) for p in FORBIDDEN_PAIRS)
+NAMES = list(name for family in FAMILIES for name in family)
+FORBIDDEN_PAIRS = list(pair for family in FAMILIES for pair in itertools.combinations(sorted(family), 2))
 
 
 class Shuffler:
     def __init__(self, names, forbidden_pairs):
         self.__names = list(names)
-        self.__forbidden_pairs = set(tuple(sorted(p)) for p in forbidden_pairs)
+        self.__forbidden_pairs = set(forbidden_pairs)
 
         self.__validate_input()
         self.__shuffle_names()
